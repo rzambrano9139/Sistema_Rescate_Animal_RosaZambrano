@@ -1,0 +1,287 @@
+/* =====================================================
+   1. VARIABLES DEL DESIGN SYSTEM
+   Colores, tipografia, espaciados, bordes y sombras
+===================================================== */
+
+:root {
+    /* Identidad visual */
+    --color-primario: #146c65;
+    --color-secundario: #e76f51;
+    --color-exito: #247a52;
+    --color-error: #b93838;
+    --color-advertencia: #b7791f;
+
+    /* Colores generales */
+    --color-fondo: #f2f7f5;
+    --color-superficie: #ffffff;
+    --color-texto: #243b3a;
+    --color-borde: #cbded9;
+
+    /* Variables de diseño */
+    --fuente: "Segoe UI", Arial, sans-serif;
+    --espaciado: 16px;
+    --radio: 14px;
+    --sombra: 0 4px 14px rgba(20, 108, 101, 0.10);
+    --sombra-focus: 0 0 0 4px rgba(20, 108, 101, 0.20);
+}
+
+/* =====================================================
+   2. ESTILOS GENERALES Y TIPOGRAFIA
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: var(--fuente);
+    font-size: 16px;
+    line-height: 1.6;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h1 {
+    color: var(--color-primario);
+}
+
+h2 {
+    color: var(--color-primario);
+}
+
+.seccion {
+    padding: 28px;
+    margin-bottom: 24px;
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+/* Encabezado de demostracion */
+.encabezado-kit {
+    text-align: center;
+    background: #e1f2ed;
+    border-top: 6px solid var(--color-primario);
+}
+
+/* Pie de pagina */
+.pie-kit {
+    text-align: center;
+    color: #526763;
+}
+
+/* =====================================================
+   3. COMPONENTES DE BOTONES
+   Primario, secundario y peligro
+   Estados hover y focus
+===================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 5px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.25s,
+                transform 0.25s;
+}
+
+.btn-primario {
+    background: var(--color-primario);
+    color: white;
+}
+
+.btn-primario:hover {
+    background: #0d514b;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background: var(--color-secundario);
+    color: white;
+}
+
+.btn-secundario:hover {
+    background: #c9573a;
+    transform: translateY(-2px);
+}
+
+.btn-peligro {
+    background: var(--color-error);
+    color: white;
+}
+
+.btn-peligro:hover {
+    background: #912929;
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid #172e2b;
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   4. COMPONENTES DE FORMULARIOS
+   Campos con estados de enfoque
+===================================================== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-grupo label {
+    font-weight: 600;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    background: #f8fbfa;
+    color: var(--color-texto);
+    font: inherit;
+    transition: border-color 0.25s,
+                box-shadow 0.25s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: var(--sombra-focus);
+}
+
+/* =====================================================
+   5. TARJETAS DE RESCATE
+   Distribucion con CSS Grid
+===================================================== */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--color-borde);
+    border-top: 5px solid var(--color-primario);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.25s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+    color: var(--color-primario);
+}
+
+/* Variantes de tarjetas */
+.tarjeta-alta {
+    border-top-color: var(--color-error);
+}
+
+.tarjeta-media {
+    border-top-color: var(--color-advertencia);
+}
+
+.tarjeta-baja {
+    border-top-color: var(--color-exito);
+}
+
+/* =====================================================
+   6. INDICADORES DE PRIORIDAD
+   Alta, media y baja
+===================================================== */
+
+.prioridad {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.prioridad-alta {
+    background: #fce4e4;
+    color: #922525;
+}
+
+.prioridad-media {
+    background: #fff0cf;
+    color: #80520d;
+}
+
+.prioridad-baja {
+    background: #d9f3e5;
+    color: #17603e;
+}
+
+/* =====================================================
+   7. DISEÑO RESPONSIVE
+   Adaptacion para tabletas y celulares
+===================================================== */
+
+/* Tabletas */
+@media (max-width: 900px) {
+    .tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celulares */
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+    }
+
+    .seccion {
+        padding: 18px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
