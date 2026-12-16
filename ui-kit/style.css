@@ -285,3 +285,922 @@ h2 {
         margin: 5px 0;
     }
 }
+
+/* =====================================================
+   8. ESTRUCTURA GENERAL DE LAS PAGINAS
+===================================================== */
+
+body:has(> nav) {
+    padding: 0;
+}
+
+body > header {
+    padding: 35px 20px;
+    text-align: center;
+    background: #e1f2ed;
+    border-bottom: 5px solid var(--color-primario);
+}
+
+body > header img {
+    max-width: 150px;
+    height: auto;
+}
+
+body > header h1 {
+    margin: 12px 0;
+}
+
+body > header p {
+    max-width: 700px;
+    margin: 10px auto;
+}
+
+body > main {
+    width: min(1100px, 100%);
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+body > main > section,
+body > main > aside {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+body > main h2 {
+    margin-top: 0;
+}
+
+body > footer {
+    padding: 28px 15px;
+    background: #e1f2ed;
+    text-align: center;
+    border-top: 4px solid var(--color-primario);
+}
+
+body > footer a {
+    color: var(--color-primario);
+}
+
+
+/* =====================================================
+   9. NAVEGACION PRINCIPAL CON FLEXBOX
+===================================================== */
+
+body > nav {
+    padding: 14px;
+    background: var(--color-primario);
+}
+
+body > nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > nav li {
+    margin: 0;
+    padding: 0;
+}
+
+body > nav a {
+    display: inline-block;
+    width: auto;
+    padding: 11px 22px;
+    background: #ffffff;
+    color: #10564f;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+body > nav a:hover {
+    background: #fce4dc;
+    color: #873a27;
+}
+
+body > nav a[aria-current="page"] {
+    background: var(--color-secundario);
+    color: #ffffff;
+}
+
+body > nav a:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   10. BIENVENIDA E INDICACIONES
+===================================================== */
+
+section[aria-labelledby="bienvenida"],
+section[aria-labelledby="indicaciones"] {
+    background: #eaf6f1;
+    border-left: 6px solid var(--color-primario);
+}
+
+section[aria-labelledby="bienvenida"] h2,
+section[aria-labelledby="indicaciones"] h2 {
+    color: var(--color-primario);
+}
+
+
+/* =====================================================
+   11. TARJETAS CON CSS GRID
+   Resumen, participacion, orientacion y seguimiento
+===================================================== */
+
+section[aria-labelledby="resumen"],
+section[aria-labelledby="participacion"],
+section[aria-labelledby="orientacion"],
+section[aria-labelledby="significado-estados"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Titulos y descripciones ocupan todo el ancho */
+section[aria-labelledby="resumen"] > h2,
+section[aria-labelledby="participacion"] > h2,
+section[aria-labelledby="orientacion"] > h2,
+section[aria-labelledby="significado-estados"] > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+/* Tarjetas */
+section[aria-labelledby="resumen"] > article,
+section[aria-labelledby="participacion"] > article,
+section[aria-labelledby="orientacion"] > article,
+section[aria-labelledby="significado-estados"] > article {
+    min-width: 0;
+    padding: 22px;
+    background: #f8fbfa;
+    border: 1px solid var(--color-borde);
+    border-top: 5px solid var(--color-primario);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+section[aria-labelledby="resumen"] > article h3,
+section[aria-labelledby="participacion"] > article h3,
+section[aria-labelledby="orientacion"] > article h3,
+section[aria-labelledby="significado-estados"] > article h3 {
+    margin-top: 0;
+    color: var(--color-primario);
+}
+
+/* Variaciones de tarjetas */
+section[aria-labelledby="resumen"] > article:nth-of-type(2),
+section[aria-labelledby="orientacion"] > article:first-of-type {
+    border-top-color: var(--color-error);
+}
+
+section[aria-labelledby="resumen"] > article:nth-of-type(3),
+section[aria-labelledby="orientacion"] > article:nth-of-type(2) {
+    border-top-color: var(--color-advertencia);
+}
+
+section[aria-labelledby="orientacion"] > article:nth-of-type(3) {
+    border-top-color: var(--color-exito);
+}
+
+
+/* =====================================================
+   12. BOTONES Y ENLACES DE ACCION
+===================================================== */
+
+body > main article a,
+section[aria-labelledby="registrar-caso"] a {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 11px 20px;
+    background: var(--color-primario);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+body > main article a:hover,
+section[aria-labelledby="registrar-caso"] a:hover {
+    background: #0d514b;
+}
+
+body > main article a:focus-visible,
+section[aria-labelledby="registrar-caso"] a:focus-visible {
+    outline: 3px solid var(--color-secundario);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   13. PROCESO DE ATENCION
+===================================================== */
+
+section[aria-labelledby="proceso"] ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding-left: 28px;
+}
+
+section[aria-labelledby="proceso"] li {
+    padding: 15px;
+    background: #eaf6f1;
+    border-left: 4px solid var(--color-primario);
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   14. AVISO IMPORTANTE
+===================================================== */
+
+aside[aria-labelledby="aviso"] {
+    background: #fff4e8;
+    border-left: 6px solid var(--color-secundario);
+}
+
+aside[aria-labelledby="aviso"] h2 {
+    color: #a34730;
+}
+
+
+/* =====================================================
+   15. FORMULARIO DE REPORTE
+===================================================== */
+
+section[aria-labelledby="formulario"] form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section[aria-labelledby="formulario"] fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    background: #f8fbfa;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+section[aria-labelledby="formulario"] legend {
+    padding: 0 10px;
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+section[aria-labelledby="formulario"] label {
+    font-weight: 600;
+}
+
+section[aria-labelledby="formulario"] input:not([type="radio"]):not([type="checkbox"]),
+section[aria-labelledby="formulario"] select,
+section[aria-labelledby="formulario"] textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    font: inherit;
+}
+
+section[aria-labelledby="formulario"] input:focus,
+section[aria-labelledby="formulario"] select:focus,
+section[aria-labelledby="formulario"] textarea:focus {
+    outline: 2px solid var(--color-primario);
+    box-shadow: var(--sombra-focus);
+}
+
+/* Radio y checkbox */
+section[aria-labelledby="formulario"] input[type="radio"],
+section[aria-labelledby="formulario"] input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--color-primario);
+    margin-right: 8px;
+}
+
+/* Botones del formulario */
+section[aria-labelledby="formulario"] button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+section[aria-labelledby="formulario"] button[type="submit"] {
+    background: var(--color-primario);
+}
+
+section[aria-labelledby="formulario"] button[type="reset"] {
+    background: var(--color-secundario);
+}
+
+section[aria-labelledby="formulario"] button:hover {
+    filter: brightness(0.85);
+}
+
+section[aria-labelledby="formulario"] button:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   16. TABLA DE RESCATES
+===================================================== */
+
+section[aria-labelledby="listado"] {
+    overflow: hidden;
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+.tabla-responsive table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.tabla-responsive caption {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.tabla-responsive th,
+.tabla-responsive td {
+    padding: 13px;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla-responsive thead {
+    background: var(--color-primario);
+    color: white;
+}
+
+.tabla-responsive tbody tr:nth-child(even) {
+    background: #eaf6f1;
+}
+
+.tabla-responsive tbody tr:hover {
+    background: #d8eee6;
+}
+
+.tabla-responsive:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   17. RECOMENDACIONES PARA ADOPTAR
+===================================================== */
+
+section[aria-labelledby="recomendaciones-adopcion"] {
+    background: #eaf6f1;
+    border-left: 6px solid var(--color-exito);
+}
+
+section[aria-labelledby="recomendaciones-adopcion"] ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-left: 28px;
+}
+
+section[aria-labelledby="recomendaciones-adopcion"] li {
+    padding: 14px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--color-borde);
+}
+
+
+/* =====================================================
+   18. REGISTRAR NUEVO CASO
+===================================================== */
+
+section[aria-labelledby="registrar-caso"] {
+    background: #fff1e9;
+    border-left: 6px solid var(--color-secundario);
+}
+
+section[aria-labelledby="registrar-caso"] h2 {
+    color: #a34730;
+}
+
+
+/* =====================================================
+   19. RESPONSIVE PARA TABLETAS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    section[aria-labelledby="resumen"],
+    section[aria-labelledby="participacion"],
+    section[aria-labelledby="orientacion"],
+    section[aria-labelledby="significado-estados"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body > main {
+        padding: 0 15px;
+    }
+}
+
+
+/* =====================================================
+   20. RESPONSIVE PARA CELULARES
+===================================================== */
+
+@media (max-width: 767px) {
+
+    body > header {
+        padding: 22px 12px;
+    }
+
+    body > header h1 {
+        font-size: 25px;
+    }
+
+    body > nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    body > nav li {
+        width: 100%;
+    }
+
+    body > nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    body > main {
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    body > main > section,
+    body > main > aside {
+        padding: 18px;
+    }
+
+    section[aria-labelledby="resumen"],
+    section[aria-labelledby="participacion"],
+    section[aria-labelledby="orientacion"],
+    section[aria-labelledby="significado-estados"] {
+        grid-template-columns: 1fr;
+    }
+
+    section[aria-labelledby="proceso"] ol,
+    section[aria-labelledby="recomendaciones-adopcion"] ul {
+        grid-template-columns: 1fr;
+    }
+
+    section[aria-labelledby="formulario"] fieldset {
+        padding: 14px;
+    }
+
+    section[aria-labelledby="formulario"] form > p {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    section[aria-labelledby="formulario"] button {
+        width: 100%;
+    }
+
+    .tabla-responsive {
+        overflow-x: auto;
+    }
+
+    section[aria-labelledby="registrar-caso"] a {
+        display: block;
+        width: 100%;
+    }
+}
+
+/*  21. IDENTIDAD VISUAL  */
+
+/* Fondo general con mayor contraste */
+body {
+    background-color: #e8eef1;
+    color: #243746;
+}
+
+/* Encabezado limpio, sin linea inferior */
+body > header {
+    background-color: #ffffff;
+    border: none;
+    padding: 30px 20px;
+}
+
+body > header h1 {
+    color: #115e59;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+body > header p {
+    color: #526574;
+    font-size: 16px;
+}
+
+/* Navegacion como unica franja verde */
+body > nav {
+    background-color: #115e59;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+body > nav a {
+    background-color: #ffffff;
+    color: #115e59;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 700;
+}
+
+body > nav a:hover {
+    background-color: #fce8e1;
+    color: #943f2d;
+}
+
+body > nav a[aria-current="page"] {
+    background-color: #e76f51;
+    color: #ffffff;
+}
+
+/* Contenido principal */
+body > main {
+    max-width: 1180px;
+    margin: 35px auto;
+}
+
+/* Tarjetas principales con mayor contraste */
+body > main > section,
+body > main > aside {
+    background-color: #ffffff;
+    border: 1px solid #d5e0e5;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(36, 55, 70, 0.12);
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+/* Titulos de secciones */
+body > main h2 {
+    color: #115e59;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+/* =====================================================
+   22. BIENVENIDA E INDICACIONES
+===================================================== */
+
+section[aria-labelledby="bienvenida"],
+section[aria-labelledby="indicaciones"] {
+    background-color: #ffffff;
+    border: 1px solid #d5e0e5;
+    border-left: 6px solid #e76f51;
+}
+
+section[aria-labelledby="bienvenida"] h2,
+section[aria-labelledby="indicaciones"] h2 {
+    color: #b94f35;
+}
+
+/* =====================================================
+   23. TARJETAS CON ESTILO DE PANEL
+===================================================== */
+
+section[aria-labelledby="resumen"] > article,
+section[aria-labelledby="participacion"] > article,
+section[aria-labelledby="orientacion"] > article,
+section[aria-labelledby="significado-estados"] > article {
+    background-color: #f8fafb;
+    border: 1px solid #d4dfe4;
+    border-left: 5px solid #146c65;
+    border-top: none;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 3px 10px rgba(36, 55, 70, 0.08);
+}
+
+/* Tarjetas destacadas */
+section[aria-labelledby="resumen"] > article:nth-of-type(2),
+section[aria-labelledby="orientacion"] > article:first-of-type {
+    border-left-color: #b93838;
+}
+
+section[aria-labelledby="resumen"] > article:nth-of-type(3),
+section[aria-labelledby="orientacion"] > article:nth-of-type(2) {
+    border-left-color: #b7791f;
+}
+
+section[aria-labelledby="orientacion"] > article:nth-of-type(3) {
+    border-left-color: #247a52;
+}
+
+/* Titulos de tarjetas */
+body > main article h3 {
+    color: #115e59;
+    font-size: 18px;
+}
+
+/* =====================================================
+   24. PROCESO DE ATENCION
+===================================================== */
+
+section[aria-labelledby="proceso"] ol {
+    gap: 18px;
+}
+
+section[aria-labelledby="proceso"] li {
+    background-color: #f1f5f7;
+    border: 1px solid #d5e0e5;
+    border-left: 5px solid #e76f51;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+/* =====================================================
+   25. AVISOS Y RECOMENDACIONES
+===================================================== */
+
+aside[aria-labelledby="aviso"] {
+    background-color: #fff5ef;
+    border: 1px solid #f2d4c6;
+    border-left: 6px solid #e76f51;
+}
+
+aside[aria-labelledby="aviso"] h2 {
+    color: #a34730;
+}
+
+section[aria-labelledby="recomendaciones-adopcion"] {
+    background-color: #f2f8f5;
+    border: 1px solid #c9dfd3;
+    border-left: 6px solid #247a52;
+}
+
+section[aria-labelledby="recomendaciones-adopcion"] li {
+    background-color: #ffffff;
+    border: 1px solid #cbded9;
+}
+
+/* =====================================================
+   26. FORMULARIO Y TABLA
+===================================================== */
+
+/* Formulario con campos claramente definidos */
+section[aria-labelledby="formulario"] fieldset {
+    background-color: #f5f8fa;
+    border: 1px solid #cad8de;
+}
+
+section[aria-labelledby="formulario"] input:not([type="radio"]):not([type="checkbox"]),
+section[aria-labelledby="formulario"] select,
+section[aria-labelledby="formulario"] textarea {
+    background-color: #ffffff;
+    border: 1px solid #b9cbd3;
+}
+
+/* Tabla de rescates */
+.tabla-responsive {
+    background-color: #ffffff;
+    border: 1px solid #b9cbd3;
+}
+
+.tabla-responsive thead {
+    background-color: #115e59;
+}
+
+.tabla-responsive tbody tr:nth-child(even) {
+    background-color: #edf3f5;
+}
+
+/* =====================================================
+   27. REGISTRAR NUEVO CASO
+===================================================== */
+
+section[aria-labelledby="registrar-caso"] {
+    background-color: #fff5ef;
+    border: 1px solid #f2d4c6;
+    border-left: 6px solid #e76f51;
+}
+
+/* =====================================================
+   28. PIE DE PAGINA
+===================================================== */
+
+body > footer {
+    background-color: #ffffff;
+    border: none;
+    padding: 30px 15px;
+    color: #526574;
+}
+
+body > footer a {
+    color: #115e59;
+    font-weight: 600;
+}
+
+/* =====================================================
+   29. AJUSTES RESPONSIVE FINALES
+===================================================== */
+
+@media (max-width: 900px) {
+    body > main {
+        padding: 0 18px;
+    }
+
+    body > main > section,
+    body > main > aside {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    body > header h1 {
+        font-size: 25px;
+    }
+
+    body > main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    body > main > section,
+    body > main > aside {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    body > main h2 {
+        font-size: 21px;
+    }
+
+    body > nav a {
+        padding: 12px 16px;
+    }
+
+    section[aria-labelledby="resumen"] > article,
+    section[aria-labelledby="participacion"] > article,
+    section[aria-labelledby="orientacion"] > article,
+    section[aria-labelledby="significado-estados"] > article {
+        padding: 18px;
+    }
+}/* =====================================================
+   30. NAVEGACION CENTRADA
+===================================================== */
+
+body > nav {
+    width: calc(100% - 40px);
+    max-width: 1140px;
+    margin: 20px auto;
+    padding: 14px 20px;
+    background-color: #115e59;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+body > nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+body > nav a {
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+/* Adaptacion movil */
+@media (max-width: 767px) {
+    body > nav {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 12px;
+    }
+}
+/* =====================================================
+   31. FORMULARIO COMPACTO CON CSS GRID
+===================================================== */
+
+/* Distribucion principal */
+section[aria-labelledby="formulario"] form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Grupos del formulario */
+section[aria-labelledby="formulario"] fieldset {
+    min-width: 0;
+    padding: 20px;
+    margin: 0;
+    background-color: #f5f8fa;
+    border: 1px solid #cad8de;
+    border-radius: 12px;
+}
+
+/* Distribucion de los grupos */
+section[aria-labelledby="formulario"] fieldset:nth-of-type(1) {
+    grid-column: 1;
+}
+
+section[aria-labelledby="formulario"] fieldset:nth-of-type(2) {
+    grid-column: 2;
+}
+
+section[aria-labelledby="formulario"] fieldset:nth-of-type(3) {
+    grid-column: 1;
+}
+
+section[aria-labelledby="formulario"] fieldset:nth-of-type(4) {
+    grid-column: 2;
+}
+
+section[aria-labelledby="formulario"] fieldset:nth-of-type(5) {
+    grid-column: 1 / -1;
+}
+
+/* Descripcion */
+section[aria-labelledby="formulario"] textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Botones */
+section[aria-labelledby="formulario"] form > p {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 0;
+}
+
+/* =====================================================
+   32. FORMULARIO RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    section[aria-labelledby="formulario"] form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    section[aria-labelledby="formulario"] fieldset:nth-of-type(n) {
+        grid-column: 1;
+    }
+
+    section[aria-labelledby="formulario"] form > p {
+        grid-column: 1;
+        flex-direction: column;
+    }
+
+    section[aria-labelledby="formulario"] button {
+        width: 100%;
+    }
+}
