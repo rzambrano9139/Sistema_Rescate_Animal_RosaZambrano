@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Kit | Sistema de Rescate Animal</title>
+
+    <!-- Estilos del Design System -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="contenedor">
+
+        <!-- 1. ENCABEZADO -->
+        <header class="seccion encabezado-kit">
+            <h1>Centro de Rescate Animal</h1>
+            <h2>Biblioteca de Componentes UI</h2>
+            <p>
+                Sistema visual para gestionar rescates,
+                atención y protección de animales.
+            </p>
+            <p>Actividad 5 | Design System CSS3</p>
+        </header>
+
+        <!-- 2. BOTONES -->
+        <section class="seccion">
+            <h2>01. Botones de acción</h2>
+            <p>
+                Componentes reutilizables con estados
+                interactivos hover y focus.
+            </p>
+
+            <button type="button" class="btn btn-primario">
+                Registrar rescate
+            </button>
+
+            <button type="button" class="btn btn-secundario">
+                Ver detalles
+            </button>
+
+            <button type="button" class="btn btn-peligro">
+                Cancelar
+            </button>
+        </section>
+
+        <!-- 3. FORMULARIOS -->
+        <section class="seccion">
+            <h2>02. Formulario de rescate</h2>
+            <p>
+                Demostración de campos con estilos
+                personalizados y efectos de enfoque.
+            </p>
+
+            <form class="formulario">
+
+                <div class="form-grupo">
+                    <label for="animal">
+                        Nombre del animal
+                    </label>
+                    <input
+                        type="text"
+                        id="animal"
+                        placeholder="Ejemplo: Toby"
+                    >
+                </div>
+
+                <div class="form-grupo">
+                    <label for="categoria">
+                        Categoría
+                    </label>
+                    <select id="categoria">
+                        <option value="">
+                            Seleccione una categoría
+                        </option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="descripcion">
+                        Descripción del rescate
+                    </label>
+                    <textarea
+                        id="descripcion"
+                        rows="4"
+                        placeholder="Describa la situación del animal"
+                    ></textarea>
+                </div>
+
+                <button type="button" class="btn btn-primario">
+                    Guardar información
+                </button>
+            </form>
+        </section>
+
+        <!-- 4. TARJETAS -->
+        <section class="seccion">
+            <h2>03. Panel de casos de rescate</h2>
+            <p>
+                Tarjetas informativas con diferentes
+                niveles de prioridad.
+            </p>
+
+            <div class="tarjetas">
+
+                <article class="tarjeta tarjeta-alta">
+                    <h3>Toby</h3>
+                    <p><strong>Especie:</strong> Perro</p>
+                    <p>
+                        <strong>Situación:</strong>
+                        Requiere atención veterinaria urgente.
+                    </p>
+                    <span class="prioridad prioridad-alta">
+                        Prioridad alta
+                    </span>
+                </article>
+
+                <article class="tarjeta tarjeta-media">
+                    <h3>Mía</h3>
+                    <p><strong>Especie:</strong> Gato</p>
+                    <p>
+                        <strong>Situación:</strong>
+                        Se encuentra en recuperación.
+                    </p>
+                    <span class="prioridad prioridad-media">
+                        Prioridad media
+                    </span>
+                </article>
+
+                <article class="tarjeta tarjeta-baja">
+                    <h3>Simba</h3>
+                    <p><strong>Especie:</strong> Perro</p>
+                    <p>
+                        <strong>Situación:</strong>
+                        Disponible para adopción responsable.
+                    </p>
+                    <span class="prioridad prioridad-baja">
+                        Prioridad baja
+                    </span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. INDICADORES -->
+        <section class="seccion">
+            <h2>04. Indicadores de prioridad</h2>
+            <p>
+                Etiquetas visuales para identificar
+                la urgencia de cada rescate.
+            </p>
+
+            <span class="prioridad prioridad-alta">
+                Alta
+            </span>
+
+            <span class="prioridad prioridad-media">
+                Media
+            </span>
+
+            <span class="prioridad prioridad-baja">
+                Baja
+            </span>
+        </section>
+
+        <!-- 6. PIE DE PAGINA -->
+        <footer class="seccion pie-kit">
+            <p>
+                Sistema de Rescate Animal
+            </p>
+            <p>
+                Biblioteca de Componentes UI | Actividad 5
+            </p>
+        </footer>
+
+    </main>
+</body>
+</html>
